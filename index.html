@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BonaFried Co. · Nashville Hot Chicken · Hiranandani Meadows, Thane</title>
+  <meta name="description" content="Student project website concept for BonaFried Co. — 24-hour buttermilk-brined Nashville and Southern-style fried chicken in Hiranandani Meadows, Thane West. Not the official website.">
+  <meta name="theme-color" content="#10204A">
+
+  <link rel="icon" type="image/png" href="assets/logo/favicon.png">
+  <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+
+  <!-- Fonts (Google Fonts). The site falls back to system fonts if these cannot load. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lets CSS know JavaScript is available, so animation start-states are only applied when JS can finish them -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="is-loading">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ LOADER ============ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <img src="assets/logo/bonafried-logo-512.png" alt="" width="132" height="132">
+      <p>Heating the oil…</p>
+      <span class="loader__bar"><i></i></span>
+    </div>
+  </div>
+
+  <div class="scroll-progress" id="progress" aria-hidden="true"></div>
+
+  <!-- ============ STUDENT PROJECT NOTICE (strip) ============ -->
+  <aside class="notice" role="note" aria-label="Student project notice">
+    <p><strong class="notice__tag">Student Project Notice:</strong> This website has been independently designed and developed solely for academic assignment purposes. It is not the official website of BonaFried Co. and is not affiliated with or operated by the business.</p>
+  </aside>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="brand" href="#home" aria-label="BonaFried Co. — back to top">
+        <img src="assets/logo/bonafried-logo-512.png" alt="BonaFried Co. logo" width="46" height="46">
+        <span>BonaFried&nbsp;Co.</span>
+      </a>
+
+      <nav class="nav__links" id="navLinks" aria-label="Main navigation">
+        <a href="#about">Our story</a>
+        <a href="#process">The brine</a>
+        <a href="#menu">Menu</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#visit">Visit</a>
+        <a class="btn btn--yellow btn--sm nav__cta" href="#visit">Find us tonight</a>
+      </nav>
+
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <div class="hero__bg" aria-hidden="true">
+        <span class="glow glow--a" data-speed="0.12"></span>
+        <span class="glow glow--b" data-speed="-0.08"></span>
+        <span class="dots"></span>
+      </div>
+
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow" data-reveal>Nashville Hot Chicken · Hiranandani Meadows, Thane</p>
+
+          <h1 class="hero__title" aria-label="Brined 24 hours. Fried crisp. Glazed hot.">
+            <span class="line" aria-hidden="true">
+              <span class="w" style="--d:.05s"><span>Brined</span></span>
+              <span class="w" style="--d:.12s"><span class="t-yellow">24</span></span>
+              <span class="w" style="--d:.19s"><span>hours.</span></span>
+            </span>
+            <span class="line" aria-hidden="true">
+              <span class="w" style="--d:.26s"><span>Fried</span></span>
+              <span class="w" style="--d:.33s"><span class="t-orange">crisp.</span></span>
+            </span>
+            <span class="line" aria-hidden="true">
+              <span class="w" style="--d:.40s"><span>Glazed</span></span>
+              <span class="w" style="--d:.47s"><span class="t-red">hot.</span></span>
+            </span>
+          </h1>
+
+          <p class="hero__lede" data-reveal data-delay="500">
+            Buttermilk-brined Nashville and Southern-style fried chicken from Thane West. The chicken is fresh and never frozen, and every glaze, sauce and dip is made in-house.
+          </p>
+
+          <div class="hero__cta" data-reveal data-delay="600">
+            <a class="btn btn--red" href="#menu" data-magnetic>See the menu <span aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="#visit" data-magnetic>Find us tonight</a>
+          </div>
+
+          <ul class="chips" data-reveal data-delay="700">
+            <li class="chip chip--status" id="openChip" data-state="unknown"><i aria-hidden="true"></i><span id="openText">Checking hours…</span></li>
+            <li class="chip">★ 4.5 on Google</li>
+            <li class="chip">★ 4.9 on Swiggy</li>
+          </ul>
+        </div>
+
+        <div class="collage" id="collage" aria-hidden="false">
+          <figure class="shot shot--main" style="--r:-4deg; --k:14">
+            <img src="assets/images/strips-fries-coke.jpg" width="886" height="1177" alt="Crispy chicken strips with crinkle-cut fries and a ranch dip, held next to a can of Coke">
+          </figure>
+          <figure class="shot shot--b" style="--r:5deg; --k:26">
+            <img src="assets/images/popcorn-toss.jpg" width="862" height="1149" alt="Pieces of popcorn chicken tossed in the air from a steel bowl">
+          </figure>
+          <figure class="shot shot--c" style="--r:-3deg; --k:8">
+            <img src="assets/images/popcorn-box.jpg" width="843" height="1169" alt="A gloved hand holding a paper box of fresh popcorn chicken">
+          </figure>
+
+          <div class="ring-badge" style="--r:0deg; --k:-18">
+            <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+              <defs><path id="ringPath" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs>
+              <text><textPath href="#ringPath" textLength="498" lengthAdjust="spacing">NASHVILLE HOT CHICKEN • BUTTERMILK BRINED • NEVER FROZEN •</textPath></text>
+            </svg>
+            <img src="assets/logo/bonafried-logo-512.png" alt="BonaFried Co. logo" width="92" height="92">
+          </div>
+
+          <span class="sticker sticker--fresh" style="--r:-9deg; --k:-30">Fresh.<br>Never frozen.</span>
+          <span class="sticker sticker--swiggy" style="--r:7deg; --k:-22">4.9★<small>on Swiggy</small></span>
+
+          <span class="crumb crumb--1" aria-hidden="true"></span>
+          <span class="crumb crumb--2" aria-hidden="true"></span>
+          <span class="crumb crumb--3" aria-hidden="true"></span>
+          <span class="crumb crumb--4" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#about" aria-label="Scroll to our story"><span></span></a>
+    </section>
+
+    <!-- ============ MARQUEE RIBBON ============ -->
+    <div class="ribbon" aria-hidden="true">
+      <div class="ribbon__track">
+        <div class="ribbon__group">
+          <span>Nashville Hot Strips</span><i>✦</i><span>Southern-Style Strips</span><i>✦</i><span>Chicken Popcorn</span><i>✦</i><span>Seasoned Fries</span><i>✦</i><span>Four Homemade Dips</span><i>✦</i><span>24-Hour Buttermilk Brine</span><i>✦</i><span>Never Frozen</span><i>✦</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about">
+      <div class="container about__grid">
+        <div class="about__media">
+          <figure class="polaroid" data-reveal="left" data-tilt>
+            <img src="assets/images/popcorn-ranch.jpg" width="766" height="820" loading="lazy" alt="Popcorn chicken on paper with a bowl of creamy dip, a box with the BonaFried Co. logo beside it">
+            <figcaption>Popcorn chicken</figcaption>
+          </figure>
+          <span class="sticker sticker--est" style="--r:10deg">Est.<br>2026</span>
+          <figure class="polaroid polaroid--small" data-reveal="up" data-delay="200">
+            <img src="assets/images/tenders-promo.jpg" width="765" height="733" loading="lazy" alt="Six red Nashville-style chicken tenders on a tray with three dips">
+          </figure>
+        </div>
+
+        <div class="about__copy">
+          <p class="eyebrow eyebrow--dark" data-reveal>Our story</p>
+          <h2 class="h2" data-reveal>Two people, one very patient brine.</h2>
+          <p data-reveal data-delay="100">BonaFried Co. is a fried chicken spot in Hiranandani Meadows, Thane West, started by <strong>Varun and Ishita</strong>. It is built around one idea: Nashville and Southern-style fried chicken that has spent <strong>24 hours in buttermilk</strong> before it ever meets the fryer, finished with glazes and dips made from scratch.</p>
+          <p data-reveal data-delay="150">The chicken is never frozen, and the sauces, glazes and dips are all homemade. On the menu card it comes down to three words: <em class="hand">“Bringing you real flavour.”</em></p>
+
+          <ul class="values" data-stagger>
+            <li>
+              <span class="values__icon" aria-hidden="true">❄️</span>
+              <h3>Never frozen</h3>
+              <p>No frozen chicken, at all.</p>
+            </li>
+            <li>
+              <span class="values__icon" aria-hidden="true">🥛</span>
+              <h3>24-hour brine</h3>
+              <p>Marinated in buttermilk for flavour and tenderness.</p>
+            </li>
+            <li>
+              <span class="values__icon" aria-hidden="true">🫙</span>
+              <h3>Made in-house</h3>
+              <p>Glazes, sauces and dips, all homemade.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container">
+        <dl class="stats" data-stagger>
+          <div class="stat"><dt>Google rating</dt><dd><span class="count" data-to="4.5" data-decimals="1">4.5</span><small>★</small></dd></div>
+          <div class="stat"><dt>Swiggy rating</dt><dd><span class="count" data-to="4.9" data-decimals="1">4.9</span><small>★</small></dd></div>
+          <div class="stat"><dt>Hours in the brine</dt><dd><span class="count" data-to="24">24</span><small>h</small></dd></div>
+          <div class="stat"><dt>Homemade dips</dt><dd><span class="count" data-to="4">4</span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ PROCESS ============ -->
+    <section class="section process" id="process">
+      <div class="process__glow" aria-hidden="true"></div>
+      <div class="container">
+        <header class="section__head section__head--light">
+          <p class="eyebrow" data-reveal>The brine</p>
+          <h2 class="h2" data-reveal>From brine to box.</h2>
+          <p class="lede" data-reveal>Four things that make the chicken what it is — before it ever reaches the counter.</p>
+        </header>
+
+        <div class="steps-wrap" id="stepsWrap">
+          <div class="steps__line" aria-hidden="true"><i id="stepsFill"></i></div>
+          <ol class="steps">
+            <li class="step" data-reveal="up">
+              <span class="step__num" aria-hidden="true">01</span>
+              <h3>Fresh, never frozen</h3>
+              <p>There is no frozen chicken in the kitchen. Everything starts fresh.</p>
+            </li>
+            <li class="step" data-reveal="up" data-delay="80">
+              <span class="step__num" aria-hidden="true">02</span>
+              <h3>24 hours in buttermilk</h3>
+              <p>A full day in the brine gives the chicken its flavour and its tenderness.</p>
+            </li>
+            <li class="step" data-reveal="up" data-delay="160">
+              <span class="step__num" aria-hidden="true">03</span>
+              <h3>Fried, then dipped in heat</h3>
+              <p>Nashville-style strips are fried and dipped in a spicy sauce, with the spice glazes made fresh in-house.</p>
+            </li>
+            <li class="step" data-reveal="up" data-delay="240">
+              <span class="step__num" aria-hidden="true">04</span>
+              <h3>Served with a homemade dip</h3>
+              <p>Buttermilk Ranch, Hot Honey, Coriander Lime or Hellraiser Hot — all made in-house.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MENU ============ -->
+    <section class="section menu" id="menu">
+      <div class="checker" aria-hidden="true"></div>
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow eyebrow--dark" data-reveal>The board</p>
+          <h2 class="h2" data-reveal>Pick your crunch.</h2>
+          <p class="lede" data-reveal>Prices are from the in-store menu card. Tap a size or flavour to see the price.</p>
+        </header>
+
+        <div class="filters" id="filters" role="group" aria-label="Filter the menu" data-reveal>
+          <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter" data-filter="strips" aria-pressed="false">Strips</button>
+          <button type="button" class="filter" data-filter="popcorn" aria-pressed="false">Popcorn</button>
+          <button type="button" class="filter" data-filter="combo" aria-pressed="false">Combo</button>
+          <button type="button" class="filter" data-filter="sides" aria-pressed="false">Sides &amp; dips</button>
+        </div>
+
+        <div class="cards" id="cards">
+
+          <!-- Nashville hot strips -->
+          <article class="card" data-cat="strips" data-tilt>
+            <div class="card__media">
+              <img src="assets/images/tenders-promo.jpg" width="765" height="733" loading="lazy" alt="Nashville-style red chicken tenders on a tray with three dips">
+              <span class="card__tag card__tag--hot">🔥 Spicy</span>
+            </div>
+            <div class="card__body">
+              <h3>Nashville Hot Chicken Strips</h3>
+              <p>Southern-style strips, fried and dipped in a spicy sauce.</p>
+              <div class="options" role="group" aria-label="Choose a quantity">
+                <button type="button" class="opt is-active" data-price="135" aria-pressed="true">3 pc</button>
+                <button type="button" class="opt" data-price="255" aria-pressed="false">6 pc</button>
+                <button type="button" class="opt" data-price="420" aria-pressed="false">9 pc</button>
+              </div>
+              <p class="price"><span>₹</span><b class="price__val">135</b></p>
+            </div>
+          </article>
+
+          <!-- Original Southern strips -->
+          <article class="card" data-cat="strips" data-tilt>
+            <div class="card__media">
+              <img src="assets/images/southern-strips.jpg" width="777" height="583" loading="lazy" alt="Golden fried chicken strips in a paper-lined box, with dips beside it">
+              <span class="card__tag">Classic</span>
+            </div>
+            <div class="card__body">
+              <h3>Original Southern-Style Strips</h3>
+              <p>Buttermilk fried chicken strips, a classic recipe.</p>
+              <div class="options" role="group" aria-label="Choose a quantity">
+                <button type="button" class="opt is-active" data-price="125" aria-pressed="true">3 pc</button>
+                <button type="button" class="opt" data-price="245" aria-pressed="false">6 pc</button>
+                <button type="button" class="opt" data-price="410" aria-pressed="false">9 pc</button>
+              </div>
+              <p class="price"><span>₹</span><b class="price__val">125</b></p>
+            </div>
+          </article>
+
+          <!-- Popcorn -->
+          <article class="card" data-cat="popcorn" data-tilt>
+            <div class="card__media">
+              <img src="assets/images/popcorn-ranch.jpg" width="766" height="820" loading="lazy" alt="Crispy popcorn chicken with a bowl of creamy dip">
+              <span class="card__tag">Bite-sized</span>
+            </div>
+            <div class="card__body">
+              <h3>Chicken Popcorn</h3>
+              <p>Bite-sized tender and crisp chicken pops.</p>
+              <div class="options" role="group" aria-label="Choose a flavour">
+                <button type="button" class="opt is-active" data-price="110" aria-pressed="true">Plain</button>
+                <button type="button" class="opt" data-price="120" aria-pressed="false">Cajun</button>
+                <button type="button" class="opt" data-price="120" aria-pressed="false">Peri-Peri 🔥</button>
+              </div>
+              <p class="price"><span>₹</span><b class="price__val">110</b></p>
+            </div>
+          </article>
+
+          <!-- Combo -->
+          <article class="card card--combo" data-cat="combo" data-tilt>
+            <div class="card__media">
+              <img src="assets/images/strips-fries-coke.jpg" width="886" height="1177" loading="lazy" style="object-position:50% 40%" alt="Chicken strips with fries and a dip in foil trays">
+              <span class="card__tag card__tag--deal">Combo deal</span>
+            </div>
+            <div class="card__body">
+              <h3>Make it a Combo</h3>
+              <p>3 pc strips + Seasoned Fries + a dip of your choice. Pick your strips:</p>
+              <div class="options" role="group" aria-label="Choose your strips">
+                <button type="button" class="opt is-active" data-price="195" aria-pressed="true">Original Southern</button>
+                <button type="button" class="opt" data-price="195" aria-pressed="false">Nashville Hot 🔥</button>
+              </div>
+              <p class="price"><span>₹</span><b class="price__val">195</b></p>
+            </div>
+          </article>
+
+          <!-- Fries -->
+          <article class="card" data-cat="sides" data-tilt>
+            <div class="card__media">
+              <img src="assets/images/strips-fries-coke.jpg" width="886" height="1177" loading="lazy" style="object-position:50% 8%" alt="A foil tray of crinkle-cut seasoned fries">
+              <span class="card__tag">Side</span>
+            </div>
+            <div class="card__body">
+              <h3>Seasoned Fries</h3>
+              <p>Crinkle-cut fries, coated in our secret seasoning.</p>
+              <p class="price"><span>₹</span><b class="price__val">75</b></p>
+            </div>
+          </article>
+
+          <!-- Dips -->
+          <article class="card card--dips" data-cat="sides" data-tilt>
+            <div class="card__media">
+              <img src="assets/images/spread-overhead-1.jpg" width="907" height="1204" loading="lazy" style="object-position:50% 50%" alt="Four dips in small tubs beside boxes of popcorn chicken and strips">
+              <span class="card__tag">₹15 each</span>
+            </div>
+            <div class="card__body">
+              <h3>Homemade Dips</h3>
+              <ul class="dips">
+                <li><i style="--c:#F3EBDD"></i><b>Buttermilk Ranch</b><span>Classic ranch, the OG dip with fried chicken</span></li>
+                <li><i style="--c:#E8A317"></i><b>Hot Honey</b><span>Sweet… but spicy?</span></li>
+                <li><i style="--c:#7FB241"></i><b>Coriander Lime</b><span>Herb and tang</span></li>
+                <li><i style="--c:#B3141A"></i><b>Hellraiser Hot 🔥🔥</b><span>The name says it all</span></li>
+              </ul>
+              <p class="price"><span>₹</span><b class="price__val">15</b><small>per dip</small></p>
+            </div>
+          </article>
+
+          <!-- More -->
+          <article class="card card--more" data-cat="more">
+            <div class="card__body">
+              <h3>Also on the board</h3>
+              <p><b>Chicken Wings</b> (Buffalo, Lemon Pepper, Cajun) and <b>Nashville Hot Honey Tenders</b> are also part of the menu. They are not on the printed card, so ask at the counter for today’s availability and prices.</p>
+              <p class="hand">“More items will be coming soon!”</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="menu__foot" data-reveal>
+          <button type="button" class="btn btn--dark" id="openMenuCard" data-magnetic>View the printed menu card</button>
+          <p class="fine">In-store card prices. Delivery apps such as Swiggy may list different prices. We cannot guarantee any item is allergen-free; due to the cooking process, all items have traces of gluten.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GALLERY ============ -->
+    <section class="section gallery" id="gallery">
+      <div class="container">
+        <header class="section__head section__head--light section__head--row">
+          <div>
+            <p class="eyebrow" data-reveal>Gallery</p>
+            <h2 class="h2" data-reveal>Straight from the pass.</h2>
+          </div>
+          <div class="gallery__nav" data-reveal>
+            <button type="button" class="round" id="galPrev" aria-label="Previous photos">←</button>
+            <button type="button" class="round" id="galNext" aria-label="Next photos">→</button>
+          </div>
+        </header>
+      </div>
+
+      <div class="gallery__track" id="galTrack" data-lenis-prevent tabindex="0" aria-label="Photo gallery. Scroll sideways to see more.">
+        <button type="button" class="g-item" data-cap="Tenders with three dips" style="--h:420px; --r:-1.5deg">
+          <img src="assets/images/tenders-promo.jpg" width="765" height="733" loading="lazy" alt="Red Nashville-style tenders on a tray with three dips, on an orange TENDERS poster">
+        </button>
+        <button type="button" class="g-item" data-cap="Popcorn chicken in mid-air" style="--h:540px; --r:1.2deg">
+          <img src="assets/images/popcorn-toss.jpg" width="862" height="1149" loading="lazy" alt="Popcorn chicken tossed in the air from a steel bowl over a tiled floor">
+        </button>
+        <button type="button" class="g-item" data-cap="Strips, seasoned fries and a Coke" style="--h:480px; --r:-1deg">
+          <img src="assets/images/strips-fries-coke.jpg" width="886" height="1177" loading="lazy" alt="Hands holding foil trays of chicken strips with ranch and crinkle-cut fries, and a can of Coke">
+        </button>
+        <button type="button" class="g-item" data-cap="The spread: popcorn, strips and dips" style="--h:560px; --r:1.4deg">
+          <img src="assets/images/spread-overhead-1.jpg" width="907" height="1204" loading="lazy" alt="Overhead view of boxes of popcorn chicken and strips with four dips">
+        </button>
+        <button type="button" class="g-item" data-cap="Popcorn chicken, fresh in the box" style="--h:500px; --r:-1.3deg">
+          <img src="assets/images/popcorn-box.jpg" width="843" height="1169" loading="lazy" alt="A gloved hand holding a box of fresh popcorn chicken">
+        </button>
+        <button type="button" class="g-item" data-cap="Popcorn chicken with a creamy dip" style="--h:400px; --r:1deg">
+          <img src="assets/images/popcorn-ranch.jpg" width="766" height="820" loading="lazy" alt="Popcorn chicken on paper with a bowl of creamy dip and a BonaFried Co. box">
+        </button>
+        <button type="button" class="g-item" data-cap="Another look at the spread" style="--h:520px; --r:-1.1deg">
+          <img src="assets/images/spread-overhead-2.jpg" width="771" height="1024" loading="lazy" alt="Overhead view of boxes of popcorn chicken and strips next to tubs of dips">
+        </button>
+      </div>
+
+      <div class="container">
+        <div class="gallery__bar" aria-hidden="true"><i id="galBar"></i></div>
+        <p class="fine fine--light">Drag, swipe or use the arrows. Tap a photo to enlarge it.</p>
+      </div>
+    </section>
+
+    <!-- ============ REVIEWS ============ -->
+    <section class="section reviews" id="reviews">
+      <div class="container">
+        <header class="section__head section__head--light">
+          <p class="eyebrow" data-reveal>Reviews</p>
+          <h2 class="h2" data-reveal>Said on Google.</h2>
+          <p class="lede" data-reveal>Rated 4.5 on Google and 4.9 on Swiggy. Here is what people wrote, word for word.</p>
+        </header>
+      </div>
+
+      <div class="marquee" aria-label="Customer reviews from Google">
+        <div class="marquee__row" data-dir="left">
+          <article class="review" style="--t:-1.2deg">
+            <header><span class="avatar" style="--c:#2D5BFF">S</span><div><b>Siddharth Gaikwad</b><small>Google review</small></div></header>
+            <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <blockquote>Amazing Nashville fried chicken. The best in Thane! The chicken is perfectly tender inside and beautifully crispy outside, with just the right amount of flavor. My favorite way to enjoy it is with their buttermilk ranch dip an absolute must-try. Highly recommended if you’re in Thane!🫶</blockquote>
+          </article>
+          <article class="review" style="--t:1deg">
+            <header><span class="avatar" style="--c:#1F5A3B">K</span><div><b>Kamlesh Pai</b><small>Google review · Local Guide</small></div></header>
+            <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <blockquote>I came across their reel on Instagram and decided to stop by to try their Nashville Chicken Strips. Honestly, they turned out to be some of the best I’ve ever had! Their sauces are unique, flavourful, and just as impressive. Definitely worth checking out!</blockquote>
+          </article>
+          <article class="review" style="--t:-.8deg">
+            <header><span class="avatar" style="--c:#E4262C">A</span><div><b>Advait Nabar</b><small>Google review · Local Guide</small></div></header>
+            <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <blockquote>Best fried chicken ever. Dips are so sick. I am literally drooling. Thane folks, please give it a try and don’t gate keep this banger ❤️❤️</blockquote>
+          </article>
+          <article class="review" style="--t:1.3deg">
+            <header><span class="avatar" style="--c:#8A4FD6">S</span><div><b>Shraddha Gurav</b><small>Google review</small></div></header>
+            <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <blockquote>We went here and tried their Nashville chicken strips and southern chicken strips. Both the dishes were very tasty. And also the chicken was very fresh and juicy. Highly recommended.</blockquote>
+          </article>
+          <article class="review" style="--t:-1deg">
+            <header><span class="avatar" style="--c:#D9761A">A</span><div><b>Alicia D’souza</b><small>Google review</small></div></header>
+            <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <blockquote>This fried chicken treats me better than most people. Always hot, never leaves me on read, and doesn’t ask about my future plans. Marriage material.</blockquote>
+          </article>
+        </div>
+
+        <div class="marquee__row" data-dir="right">
+          <article class="review" style="--t:1deg">
+            <header><span class="avatar" style="--c:#0F8B8D">G</span><div><b>Gandhar Bhalerao</b><small>Google review</small></div></header>
+            <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <blockquote>My go to place for fresh chicken strips and wings! They have fresh chicken which is marinated traditionally for 24 hours. The …</blockquote>
+          </article>
+          <article class="review" style="--t:-1.3deg">
+            <header><span class="avatar" style="--c:#2D5BFF">S</span><div><b>Siddhi Saraf</b><small>Google review · Local Guide</small></div></header>
+            <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <blockquote>We tried the seasoned fries with Nashville hot chicken strips with ranch, and it was a flavour and a texture Bomb. Really tasty🤘🏼💕</blockquote>
+          </article>
+          <article class="review" style="--t:.9deg">
+            <header><span class="avatar" style="--c:#1F5A3B">A</span><div><b>Aryajeet Jadhav</b><small>Google review</small></div></header>
+            <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <blockquote>Absolutely tasty food aswell as great service, the fried chicken here tastes better than any major fast food service line, love it, would deffo go again later</blockquote>
+          </article>
+          <article class="review" style="--t:-1deg">
+            <header><span class="avatar" style="--c:#E4262C">P</span><div><b>prathamesh sawardekar</b><small>Google review</small></div></header>
+            <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <blockquote>Ohhhhmyyygoddd. The chicken was so juicy and tender . The og southern style chicken are way much better than the KFC ones. Gonna visit them again</blockquote>
+          </article>
+        </div>
+      </div>
+
+      <div class="container reviews__foot" data-reveal>
+        <a class="btn btn--yellow" id="allReviews" href="https://www.google.com/maps/search/?api=1&amp;query=BonaFried+Co+Hiranandani+Meadows+Thane" target="_blank" rel="noopener">Read all reviews on Google Maps <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <!-- ============ VISIT ============ -->
+    <section class="section visit" id="visit">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow eyebrow--dark" data-reveal>Find us</p>
+          <h2 class="h2" data-reveal>Come hungry. Evenings only.</h2>
+          <p class="lede" data-reveal>Right outside Bombay Gourmet in Hiranandani Meadows, Thane West. Open 6:00 PM to 10:30 PM, closed on Mondays.</p>
+        </header>
+
+        <div class="visit__grid">
+          <!--
+            MAP — edit here if the pin is not exactly right:
+            In Google Maps open the business → Share → "Embed a map" → copy ONLY the src="…" address
+            and paste it over the iframe src below. (Also update the two links in the buttons.)
+          -->
+          <div class="map-wrap" data-reveal="left">
+            <iframe
+              id="mapFrame"
+              title="Google Map showing BonaFried Co. in Hiranandani Meadows, Thane West"
+              src="https://maps.google.com/maps?q=BonaFried%20Co%20Hiranandani%20Meadows%20Thane&amp;z=17&amp;output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen></iframe>
+            <span class="map-note">📍 Outside Bombay Gourmet</span>
+          </div>
+
+          <div class="info">
+            <div class="info__card" data-reveal>
+              <h3>Address</h3>
+              <address>
+                Outside Bombay Gourmet,<br>
+                Hiranandani Meadows, Thane West
+                <small>As printed on the menu card: Celio C, Hiranandani Meadows Housing Society Ltd., Manpada, Thane (W) 400610</small>
+              </address>
+              <div class="info__btns">
+                <a class="btn btn--red btn--sm" id="dirBtn" href="https://www.google.com/maps/dir/?api=1&amp;destination=BonaFried+Co+Hiranandani+Meadows+Thane" target="_blank" rel="noopener">Get directions <span aria-hidden="true">↗</span></a>
+                <a class="btn btn--dark btn--sm" id="openMapBtn" href="https://www.google.com/maps/search/?api=1&amp;query=BonaFried+Co+Hiranandani+Meadows+Thane" target="_blank" rel="noopener">Open in Google Maps</a>
+              </div>
+            </div>
+
+            <div class="info__card" data-reveal data-delay="100">
+              <h3>Hours <span class="chip chip--status chip--inline" id="openChip2" data-state="unknown"><i aria-hidden="true"></i><span id="openText2">Checking…</span></span></h3>
+              <table class="hours" aria-label="Opening hours">
+                <tbody>
+                  <tr data-day="1" class="is-closed"><th scope="row">Monday</th><td>Closed</td></tr>
+                  <tr data-day="2"><th scope="row">Tuesday</th><td>6:00 PM – 10:30 PM</td></tr>
+                  <tr data-day="3"><th scope="row">Wednesday</th><td>6:00 PM – 10:30 PM</td></tr>
+                  <tr data-day="4"><th scope="row">Thursday</th><td>6:00 PM – 10:30 PM</td></tr>
+                  <tr data-day="5"><th scope="row">Friday</th><td>6:00 PM – 10:30 PM</td></tr>
+                  <tr data-day="6"><th scope="row">Saturday</th><td>6:00 PM – 10:30 PM</td></tr>
+                  <tr data-day="0"><th scope="row">Sunday</th><td>6:00 PM – 10:30 PM</td></tr>
+                </tbody>
+              </table>
+              <p class="fine">Usual hours. Public holidays and special days may differ.</p>
+            </div>
+
+            <div class="info__card info__card--contact" data-reveal data-delay="200">
+              <h3>Say hello</h3>
+              <div class="info__btns">
+                <!-- Phone number as printed on the business's menu card. Change it here (and in the form's data-wa below) if it is not correct. -->
+                <a class="btn btn--sm btn--yellow" href="tel:+919594821965">📞 Call 095948 21965</a>
+                <a class="btn btn--sm btn--green" href="https://wa.me/919594821965" target="_blank" rel="noopener">💬 WhatsApp</a>
+                <a class="btn btn--sm btn--dark" href="https://www.instagram.com/bonafried_co/" target="_blank" rel="noopener">📷 @bonafried_co</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Enquiry / feedback form -->
+        <div class="enquiry" data-reveal>
+          <div class="enquiry__copy">
+            <p class="eyebrow eyebrow--dark">Questions or feedback?</p>
+            <h3 class="h3">Drop the shop a message.</h3>
+            <p>The menu card says feedback is welcome and appreciated. Write your message here and it opens WhatsApp with everything filled in, ready for you to send.</p>
+            <p class="fine">This website does not store or collect anything you type.</p>
+          </div>
+
+          <form class="form" id="enquiryForm" data-wa="919594821965" novalidate>
+            <div class="field">
+              <label for="fName">Your name</label>
+              <input id="fName" name="name" type="text" autocomplete="name" placeholder="e.g. Riya" required minlength="2" maxlength="40">
+              <small class="err" id="eName" role="alert"></small>
+            </div>
+            <div class="field">
+              <label for="fTopic">What is it about?</label>
+              <select id="fTopic" name="topic">
+                <option>A question about the menu</option>
+                <option>Opening hours</option>
+                <option>Feedback</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fMsg">Your message</label>
+              <textarea id="fMsg" name="message" rows="4" placeholder="Hi! I wanted to ask…" required minlength="10" maxlength="400"></textarea>
+              <div class="field__meta"><small class="err" id="eMsg" role="alert"></small><small class="count-note"><span id="msgCount">0</span>/400</small></div>
+            </div>
+            <button class="btn btn--red" type="submit" data-magnetic>Open in WhatsApp <span aria-hidden="true">→</span></button>
+            <p class="form__ok" id="formOk" role="status" hidden>
+              WhatsApp should have opened. If it did not, <button type="button" class="linklike" id="copyMsg">copy your message</button> and send it to 095948 21965 yourself.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <img src="assets/logo/bonafried-logo-512.png" alt="BonaFried Co. logo" width="110" height="110" loading="lazy">
+        <p class="hand">Bringing you real flavour.</p>
+        <p>Nashville Hot Chicken<br>Hiranandani Meadows, Thane West</p>
+      </div>
+
+      <nav class="footer__nav" aria-label="Footer navigation">
+        <h4>Explore</h4>
+        <a href="#about">Our story</a>
+        <a href="#process">The brine</a>
+        <a href="#menu">Menu</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#visit">Visit</a>
+      </nav>
+
+      <div class="footer__nav">
+        <h4>Visit</h4>
+        <p>Outside Bombay Gourmet,<br>Hiranandani Meadows, Thane West</p>
+        <p>Tue–Sun · 6:00 PM – 10:30 PM<br>Closed on Mondays</p>
+        <a href="https://www.instagram.com/bonafried_co/" target="_blank" rel="noopener">Instagram · @bonafried_co ↗</a>
+      </div>
+    </div>
+
+    <div class="container footer__legal">
+      <p class="footer__notice"><strong>Student Project Notice:</strong> This website has been independently designed and developed solely for academic assignment purposes. It is not the official website of BonaFried Co. and is not affiliated with or operated by the business.</p>
+      <p class="fine fine--light">The BonaFried Co. name, logo, menu and photographs belong to the business and its customers, and are used here only for this academic project. Reviews are quoted from Google reviews. Fonts: Alfa Slab One, Outfit and Caveat Brush (Google Fonts).</p>
+    </div>
+  </footer>
+
+  <!-- ============ FLOATING UI ============ -->
+  <div class="fab-note" id="fabNote">
+    <button type="button" class="fab-note__btn" id="fabNoteBtn" aria-expanded="false" aria-controls="fabNotePop">
+      <span aria-hidden="true">🎓</span> Student project
+    </button>
+    <div class="fab-note__pop" id="fabNotePop" role="note" hidden>
+      <b>Student Project Notice</b>
+      <p>This website has been independently designed and developed solely for academic assignment purposes. It is not the official website of BonaFried Co. and is not affiliated with or operated by the business.</p>
+    </div>
+  </div>
+
+  <button type="button" class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+    <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Close image viewer">✕</button>
+    <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Previous photo">←</button>
+    <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Next photo">→</button>
+    <figure class="lb-fig">
+      <img id="lbImg" alt="">
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+
+  <!-- Failsafe: if the main script ever fails to run, never leave the page hidden -->
+  <script>
+    setTimeout(function () {
+      if (!document.body.classList.contains('is-ready')) {
+        document.body.classList.remove('is-loading');
+        document.body.classList.add('is-ready');
+        document.querySelectorAll('[data-reveal]').forEach(function (el) { el.classList.add('is-in'); });
+      }
+    }, 6000);
+  </script>
+
+  <!-- Smooth scrolling (optional enhancement). The site works perfectly without it. -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
